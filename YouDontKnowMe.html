@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>You Dont Know Me</title>
+	<style>
+		:root {
+			--page-bg: #b7bcc2;
+			--panel-bg: #d8dce1;
+			--panel-alt: #eceff2;
+			--border-dark: #5f6670;
+			--border-light: #f8fafc;
+			--ink: #1f2328;
+			--muted: #4e5660;
+			--link: #1e5fb8;
+			--link-visited: #c46b18;
+			--accent: #205faa;
+			--accent-2: #d06b1d;
+			--server-blue: #2f6ec8;
+			--server-blue-dark: #1b3f7b;
+			--server-orange: #de7a25;
+			--server-orange-dark: #8a470f;
+			--shadow: rgba(0, 0, 0, 0.18);
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			margin: 0;
+			font-family: Consolas, "Courier New", monospace;
+			color: var(--ink);
+			background:
+				radial-gradient(circle at top, rgba(255, 255, 255, 0.55), transparent 36%),
+				linear-gradient(180deg, #c7ccd1 0%, #aeb4bb 100%);
+			min-height: 100vh;
+		}
+
+		a {
+			color: var(--link);
+			text-decoration: underline;
+		}
+
+		a:visited {
+			color: var(--link-visited);
+		}
+
+		.site-shell {
+			max-width: 1120px;
+			margin: 0 auto;
+			padding: 14px;
+		}
+
+		.top-banner {
+			background: linear-gradient(180deg, #e8ebef, #cdd3d8);
+			border: 3px solid var(--border-dark);
+			box-shadow: 0 10px 24px var(--shadow);
+			padding: 14px 16px 8px;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.top-banner::before,
+		.top-banner::after {
+			content: "";
+			position: absolute;
+			inset: 8px;
+			border: 1px solid rgba(95, 102, 112, 0.22);
+			pointer-events: none;
+		}
+
+		.masthead {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			gap: 16px;
+			align-items: end;
+			margin-bottom: 10px;
+		}
+
+		.title-block h1 {
+			margin: 0;
+			font-size: clamp(2rem, 4vw, 3.2rem);
+			letter-spacing: 0.03em;
+			color: #1c2f54;
+			text-shadow: 1px 1px 0 #f8fafc, 0 0 2px rgba(0, 0, 0, 0.08);
+		}
+
+		.title-block p {
+			margin: 6px 0 0;
+			color: var(--muted);
+			font-size: 0.98rem;
+		}
+
+		.counter-box {
+			margin-top: 10px;
+			display: inline-block;
+			padding: 8px 10px;
+			border: 2px inset #9ca4ad;
+			background: #dfe4e9;
+			color: #16253e;
+			font-size: 0.92rem;
+			min-width: 260px;
+		}
+
+		.status-box {
+			min-width: 220px;
+			border: 2px inset #9ca4ad;
+			background: #eef1f4;
+			padding: 10px 12px;
+			font-size: 0.92rem;
+			line-height: 1.35;
+		}
+
+		.status-box strong {
+			color: var(--accent-2);
+		}
+
+		.status-box .counter-line {
+			margin-top: 8px;
+			padding-top: 8px;
+			border-top: 1px solid rgba(95, 102, 112, 0.35);
+		}
+
+		.nav-row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			padding-top: 10px;
+			border-top: 2px solid rgba(122, 106, 82, 0.35);
+		}
+
+		.nav-row button {
+			cursor: pointer;
+			border: 2px outset #c4cad0;
+			background: linear-gradient(180deg, #f7f9fb, #c0c7cf);
+			color: #1e242b;
+			font-family: inherit;
+			font-size: 0.95rem;
+			padding: 7px 12px;
+			min-width: 100px;
+		}
+
+		.nav-row button.active {
+			border-style: inset;
+			background: linear-gradient(180deg, #d3dde8, #aebdcc);
+			color: #17325b;
+			font-weight: 700;
+		}
+
+		.ticker {
+			margin: 12px 0 0;
+			border: 2px solid var(--border-dark);
+			background: #dde3e8;
+			padding: 8px 10px;
+			color: #22345c;
+			font-weight: 700;
+		}
+
+		.main-grid {
+			display: grid;
+			grid-template-columns: 220px minmax(0, 1fr) 220px;
+			gap: 14px;
+			margin-top: 14px;
+			align-items: start;
+		}
+
+		.side-panel,
+		.content-panel {
+			background: linear-gradient(180deg, #dde1e6, #c8cfd7);
+			border: 3px solid var(--border-dark);
+			box-shadow: 0 10px 24px var(--shadow);
+		}
+
+		.side-panel {
+			padding: 12px;
+		}
+
+		.panel-title {
+			margin: 0 0 10px;
+			font-size: 1.05rem;
+			color: #233d6a;
+			border-bottom: 1px solid rgba(95, 102, 112, 0.35);
+			padding-bottom: 6px;
+		}
+
+		.mini-card {
+			border: 2px ridge #aeb4bb;
+			background: linear-gradient(180deg, #f4f7fa, #e1e6eb);
+			padding: 10px;
+			margin-bottom: 10px;
+			font-size: 0.94rem;
+		}
+
+		.mini-card:last-child {
+			margin-bottom: 0;
+		}
+
+		.mini-card ul {
+			margin: 8px 0 0 18px;
+			padding: 0;
+		}
+
+		.content-panel {
+			min-height: 620px;
+			padding: 14px;
+		}
+
+		.page {
+			display: none;
+			animation: fadeIn 0.22s ease-out;
+		}
+
+		.page.active {
+			display: block;
+		}
+
+		@keyframes fadeIn {
+			from { opacity: 0; transform: translateY(6px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+
+		.page-head {
+			margin-bottom: 14px;
+			padding-bottom: 10px;
+			border-bottom: 2px solid rgba(95, 102, 112, 0.28);
+		}
+
+		.page-head h2 {
+			margin: 0;
+			font-size: 1.7rem;
+			color: #233d6a;
+		}
+
+		.page-head p {
+			margin: 7px 0 0;
+			color: var(--muted);
+		}
+
+		.info-grid {
+			display: grid;
+			gap: 12px;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.article-card,
+		.form-card,
+		.feed-card,
+		.project-card,
+		.about-card,
+		.extra-card,
+		.chat-shell {
+			border: 2px ridge #aeb4bb;
+			background: linear-gradient(180deg, #f8fafc, #e7ebef);
+			padding: 12px;
+		}
+
+		.article-card h3,
+		.form-card h3,
+		.feed-card h3,
+		.project-card h3,
+		.about-card h3,
+		.extra-card h3,
+		.chat-shell h3 {
+			margin-top: 0;
+			margin-bottom: 8px;
+			color: #17325b;
+		}
+
+		.feature-list,
+		.about-list,
+		.project-list {
+			margin: 10px 0 0 18px;
+			padding: 0;
+		}
+
+		.projects-grid {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 12px;
+		}
+
+		.project-card small,
+		.feed-item .meta,
+		.chat-message .meta {
+			color: var(--muted);
+		}
+
+		.chat-layout {
+			display: grid;
+			grid-template-columns: 220px minmax(0, 1fr);
+			gap: 12px;
+		}
+
+		.server-list {
+			border: 2px solid var(--server-blue-dark);
+			background: linear-gradient(180deg, #dbe8f8, #b7cae4);
+			padding: 10px;
+		}
+
+		.server-list h3 {
+			margin: 0 0 10px;
+			color: var(--server-orange-dark);
+		}
+
+		.server-pill {
+			display: block;
+			width: 100%;
+			text-align: left;
+			margin: 0 0 8px;
+			padding: 8px 10px;
+			border: 2px outset #8ea7cb;
+			background: linear-gradient(180deg, #eff5fc, #cad9ec);
+			color: #17325b;
+			font-family: inherit;
+			cursor: pointer;
+		}
+
+		.server-pill.active {
+			border-style: inset;
+			background: linear-gradient(180deg, #2f6ec8, #244f95);
+			color: #f7f9fb;
+			font-weight: 700;
+		}
+
+		.server-pill[data-channel="ideas"],
+		.server-pill[data-channel="random"] {
+			background: linear-gradient(180deg, #f6ece0, #e4c4a0);
+			border-color: #d08b49;
+		}
+
+		.server-pill[data-channel="media-talk"] {
+			background: linear-gradient(180deg, #deebfb, #bfd2ea);
+			border-color: #6d93c4;
+		}
+
+		.chat-window {
+			display: grid;
+			gap: 10px;
+		}
+
+		.chat-log {
+			max-height: 330px;
+			overflow: auto;
+			border: 2px inset #98a0a8;
+			background: #f7f9fb;
+			padding: 10px;
+		}
+
+		.chat-message {
+			border-bottom: 1px dotted #9ca6b0;
+			padding: 8px 0;
+		}
+
+		.chat-message:last-child {
+			border-bottom: 0;
+		}
+
+		.chat-form,
+		.media-form {
+			display: grid;
+			gap: 10px;
+		}
+
+		.field-row {
+			display: grid;
+			gap: 6px;
+		}
+
+		label {
+			font-size: 0.93rem;
+			color: #39414a;
+			font-weight: 700;
+		}
+
+		input[type="text"],
+		input[type="url"],
+		textarea,
+		select {
+			width: 100%;
+			padding: 8px 9px;
+			border: 2px inset #98a0a8;
+			font: inherit;
+			background: #f8fafc;
+			color: var(--ink);
+		}
+
+		textarea {
+			min-height: 92px;
+			resize: vertical;
+		}
+
+		input[type="file"] {
+			font: inherit;
+		}
+
+		.submit-row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			align-items: center;
+		}
+
+		.retro-button {
+			cursor: pointer;
+			border: 2px outset #8ea7cb;
+			background: linear-gradient(180deg, #f6f9fc, #c7d6e9);
+			color: #17325b;
+			font-family: inherit;
+			padding: 8px 12px;
+			min-width: 130px;
+		}
+
+		.retro-button:active {
+			border-style: inset;
+		}
+
+		.feed-list {
+			display: grid;
+			gap: 12px;
+		}
+
+		.feed-item {
+			border: 2px ridge #aeb4bb;
+			background: linear-gradient(180deg, #fafbfd, #edf1f5);
+			padding: 12px;
+		}
+
+		.feed-media {
+			margin: 10px 0 0;
+			border: 1px solid #98a0a8;
+			background: #e3e8ee;
+			padding: 8px;
+		}
+
+		.feed-media img,
+		.feed-media video {
+			display: block;
+			max-width: 100%;
+			height: auto;
+			border: 1px solid #6f7a86;
+			background: #111;
+		}
+
+		.footer-bar {
+			margin: 14px 0 6px;
+			border: 2px solid var(--border-dark);
+			background: linear-gradient(180deg, #e0e5ea, #c6ccd3);
+			padding: 10px 12px;
+			font-size: 0.92rem;
+			color: var(--muted);
+			text-align: center;
+		}
+
+		.notice {
+			margin-top: 10px;
+			border: 2px dotted var(--server-orange);
+			background: #e3e8ee;
+			padding: 8px 10px;
+			color: #2b3f62;
+			font-size: 0.92rem;
+		}
+
+		.hidden {
+			display: none !important;
+		}
+
+		@media (max-width: 1080px) {
+			.main-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.chat-layout {
+				grid-template-columns: 1fr;
+			}
+
+			.info-grid,
+			.projects-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		@media (max-width: 640px) {
+			.site-shell {
+				padding: 8px;
+			}
+
+			.top-banner,
+			.content-panel,
+			.side-panel {
+				padding: 10px;
+			}
+
+			.masthead {
+				grid-template-columns: 1fr;
+			}
+
+			.status-box {
+				min-width: 0;
+			}
+
+			.nav-row button,
+			.server-pill,
+			.retro-button {
+				width: 100%;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="site-shell">
+		<header class="top-banner">
+			<div class="masthead">
+				<div class="title-block">
+					<h1>Welcome to You Dont Know Me</h1>
+					<p>A personal web space with a late-90s storefront feel, built for updates, projects, media, and conversations.</p>
+				</div>
+				<div class="status-box">
+					<strong>Site status:</strong> open to friends, curious visitors, and future self.
+					<br />
+					<strong>Now playing:</strong> dial-up nostalgia.
+					<div class="counter-line">Visitor counter <span class="counter-box">total hits <span class="counter-value" id="visitorCounter">----</span></span></div>
+				</div>
+			</div>
+
+			<nav class="nav-row" aria-label="Primary">
+				<button class="active" data-page="home">Home</button>
+				<button data-page="about">About Me</button>
+				<button data-page="projects">Projects</button>
+				<button data-page="chatroom">Chatroom</button>
+				<button data-page="media">Photos & Videos</button>
+				<button data-page="extras">Extras</button>
+			</nav>
+
+			<div class="ticker">Best viewed in a browser window the size of your soul. Personal page only. No selling, no buying, just posting, talking, and collecting digital oddities.</div>
+		</header>
+
+		<main class="main-grid">
+			<aside class="side-panel">
+				<h2 class="panel-title">Quick Links</h2>
+				<div class="mini-card">
+					<strong>Sections</strong>
+					<ul>
+						<li><a href="#home" data-jump="home">Home</a></li>
+						<li><a href="#about" data-jump="about">About Me</a></li>
+						<li><a href="#projects" data-jump="projects">Projects</a></li>
+						<li><a href="#chatroom" data-jump="chatroom">Chatroom</a></li>
+						<li><a href="#media" data-jump="media">Photos & Videos</a></li>
+						<li><a href="#extras" data-jump="extras">Extras</a></li>
+					</ul>
+				</div>
+				<div class="mini-card">
+					<strong>Visitor note</strong>
+					<p>This site uses local storage so your posts stay on this device unless you clear site data.</p>
+				</div>
+				<div class="mini-card">
+					<strong>Retro profile</strong>
+					<p>Status: online and mildly mysterious.</p>
+					<p>Style: 90s web, personal journal, community board.</p>
+				</div>
+			</aside>
+
+			<section class="content-panel">
+				<article class="page active" id="home">
+					<div class="page-head">
+						<h2>Home</h2>
+						<p>A front page for your personal corner of the web.</p>
+					</div>
+
+					<div class="info-grid">
+						<section class="article-card">
+							<h3>What this site is</h3>
+							<p>This is your digital base of operations. It is designed to feel like an old-school internet homepage from the late 90s, with a warm commercial-era layout and a personal voice.</p>
+							<ul class="feature-list">
+								<li>Homepage with personal info</li>
+								<li>About me page</li>
+								<li>Projects page</li>
+								<li>Discord-style chatroom page</li>
+								<li>Photos and videos wall with descriptions</li>
+								<li>Extras page for links, notes, and weird stuff</li>
+							</ul>
+						</section>
+
+						<section class="article-card">
+							<h3>Site mood</h3>
+							<p>Think cream backgrounds, beveled borders, tiny side boxes, blue underlined links, and a homepage that feels intentionally old without becoming a parody.</p>
+							<p>The site is built to be edited easily later if you want to swap in your own photos, project notes, or chat names.</p>
+						</section>
+					</div>
+
+					<section class="notice">
+						Tip: use the navigation buttons at the top to jump between pages. Everything works inside this one file, so you can open it directly in your browser.
+					</section>
+				</article>
+
+				<article class="page" id="about">
+					<div class="page-head">
+						<h2>About Me</h2>
+						<p>Space for a personal bio, interests, and a few details visitors should know.</p>
+					</div>
+
+					<div class="projects-grid">
+						<section class="about-card">
+							<h3>Bio</h3>
+							<p>Write a short intro here about who you are, what you care about, and what makes your page yours.</p>
+							<ul class="about-list">
+								<li>Name or nickname</li>
+								<li>Where you are based</li>
+								<li>Favorite things</li>
+								<li>What you are learning</li>
+							</ul>
+						</section>
+
+						<section class="about-card">
+							<h3>My style</h3>
+							<p>You can use this section for a little personality, a manifesto, or a compact list of interests.</p>
+							<ul class="about-list">
+								<li>Music and media tastes</li>
+								<li>Old internet nostalgia</li>
+								<li>Tools and hobbies</li>
+								<li>Things you are quietly obsessed with</li>
+							</ul>
+						</section>
+					</div>
+				</article>
+
+				<article class="page" id="projects">
+					<div class="page-head">
+						<h2>Projects</h2>
+						<p>A place to show what you are building, experimenting with, or proud of.</p>
+					</div>
+
+					<div class="projects-grid">
+						<section class="project-card">
+							<h3>Project One</h3>
+							<small>Short description area</small>
+							<p>Describe the project, what it does, and why you made it.</p>
+						</section>
+
+						<section class="project-card">
+							<h3>Project Two</h3>
+							<small>Short description area</small>
+							<p>Use this for code experiments, art, writing, music, or anything else you want to show off.</p>
+						</section>
+
+						<section class="project-card">
+							<h3>Project Three</h3>
+							<small>Short description area</small>
+							<p>Include a link, the tools used, or a progress note if you want this page to feel active.</p>
+						</section>
+
+						<section class="project-card">
+							<h3>Project Four</h3>
+							<small>Short description area</small>
+							<p>This can also be a shelf for links, archived ideas, or future work.</p>
+						</section>
+					</div>
+				</article>
+
+				<article class="page" id="chatroom">
+					<div class="page-head">
+						<h2>Chatroom</h2>
+						<p>A Discord-inspired discussion space with a few personal channels and local persistence.</p>
+					</div>
+
+					<div class="chat-layout">
+						<aside class="server-list" aria-label="Chat channels">
+							<h3>Servers</h3>
+							<button class="server-pill active" data-channel="general"># general</button>
+							<button class="server-pill" data-channel="ideas"># ideas</button>
+							<button class="server-pill" data-channel="media-talk"># media-talk</button>
+							<button class="server-pill" data-channel="random"># random</button>
+						</aside>
+
+						<div class="chat-window">
+							<section class="chat-shell">
+								<h3 id="chatTitle"># general</h3>
+								<div class="chat-log" id="chatLog" aria-live="polite"></div>
+								<form class="chat-form" id="chatForm">
+									<div class="field-row">
+										<label for="chatName">Display name</label>
+										<input type="text" id="chatName" maxlength="32" placeholder="Guest" />
+									</div>
+									<div class="field-row">
+										<label for="chatMessage">Message</label>
+										<textarea id="chatMessage" maxlength="500" placeholder="Say something in the room..."></textarea>
+									</div>
+									<div class="submit-row">
+										<button class="retro-button" type="submit">Send message</button>
+										<span id="chatHint">Messages stay on this browser.</span>
+									</div>
+								</form>
+							</section>
+						</div>
+					</div>
+				</article>
+
+				<article class="page" id="media">
+					<div class="page-head">
+						<h2>Photos & Videos</h2>
+						<p>Upload media and attach a caption that appears underneath it.</p>
+					</div>
+
+					<div class="projects-grid">
+						<section class="form-card">
+							<h3>Add Media</h3>
+							<form class="media-form" id="mediaForm">
+								<div class="field-row">
+									<label for="mediaTitle">Title</label>
+									<input type="text" id="mediaTitle" maxlength="80" placeholder="A night out, a demo, a strange corner of the archive" />
+								</div>
+								<div class="field-row">
+									<label for="mediaDescription">Description</label>
+									<textarea id="mediaDescription" maxlength="400" placeholder="Add a short caption or context for the post."></textarea>
+								</div>
+								<div class="field-row">
+									<label for="mediaFile">Photo or video file</label>
+									<input type="file" id="mediaFile" accept="image/*,video/*" />
+								</div>
+								<div class="submit-row">
+									<button class="retro-button" type="submit">Post media</button>
+									<button class="retro-button" type="button" id="clearMedia">Clear uploads</button>
+								</div>
+							</form>
+						</section>
+
+						<section class="feed-card">
+							<h3>Latest Posts</h3>
+							<div class="feed-list" id="mediaFeed"></div>
+						</section>
+					</div>
+				</article>
+
+				<article class="page" id="extras">
+					<div class="page-head">
+						<h2>Extras</h2>
+						<p>Anything odd, useful, archived, or delightfully unnecessary.</p>
+					</div>
+
+					<div class="projects-grid">
+						<section class="extra-card">
+							<h3>Links</h3>
+							<p>Add your favorite pages, resources, or personal bookmarks here.</p>
+							<ul class="about-list">
+								<li><a href="#home" data-jump="home">Back to top</a></li>
+								<li><a href="#projects" data-jump="projects">Project shelf</a></li>
+								<li><a href="#chatroom" data-jump="chatroom">Talk to me</a></li>
+							</ul>
+						</section>
+
+						<section class="extra-card">
+							<h3>Notes</h3>
+							<p>This page is a good home for site updates, tiny guestbook messages, counters, or a list of things you are into right now.</p>
+						</section>
+
+						<section class="extra-card">
+							<h3>Archive</h3>
+							<p>Use this for old posts, past designs, unfinished experiments, or a small timeline of changes.</p>
+						</section>
+
+						<section class="extra-card">
+							<h3>Desktop Energy</h3>
+							<p>To keep the 90s vibe, the layout uses framed boxes, muted parchment colors, and old-school link styling instead of modern minimalism.</p>
+						</section>
+					</div>
+				</article>
+			</section>
+
+			<aside class="side-panel">
+				<h2 class="panel-title">Info Box</h2>
+				<div class="mini-card">
+					<strong>Current feel</strong>
+					<p>Warm, nostalgic, and personal.</p>
+				</div>
+				<div class="mini-card">
+					<strong>Best use</strong>
+					<p>Post updates, chat with visitors, and build out your personal internet archive.</p>
+				</div>
+				<div class="mini-card">
+					<strong>Reminder</strong>
+					<p>This is not a store. It is a personal page only.</p>
+				</div>
+			</aside>
+		</main>
+
+		<footer class="footer-bar">
+			Copyright style: intentionally old, content style: yours. Built as a personal homepage with a retro web look.
+		</footer>
+	</div>
+
+	<script>
+		const pages = Array.from(document.querySelectorAll('.page'));
+		const navButtons = Array.from(document.querySelectorAll('.nav-row button[data-page]'));
+		const jumpLinks = Array.from(document.querySelectorAll('[data-jump]'));
+		const channelButtons = Array.from(document.querySelectorAll('.server-pill'));
+		const chatLog = document.getElementById('chatLog');
+		const chatForm = document.getElementById('chatForm');
+		const chatName = document.getElementById('chatName');
+		const chatMessage = document.getElementById('chatMessage');
+		const chatTitle = document.getElementById('chatTitle');
+		const mediaForm = document.getElementById('mediaForm');
+		const mediaFeed = document.getElementById('mediaFeed');
+		const clearMediaButton = document.getElementById('clearMedia');
+		const visitorCounter = document.getElementById('visitorCounter');
+
+		const storageKeys = {
+			chat: 'you-dont-know-me-chat-v1',
+			media: 'you-dont-know-me-media-v1',
+			channel: 'you-dont-know-me-channel-v1',
+			visitorFallback: 'you-dont-know-me-visitor-fallback-v1'
+		};
+
+		const visitorCounterConfig = {
+			namespace: 'youdontknowme_personal_site',
+			key: 'visitor_counter'
+		};
+
+		const defaultChat = {
+			general: [
+				{ name: 'Visitor', message: 'This feels like an old web diary with a room attached.', time: new Date().toLocaleString() },
+				{ name: 'Me', message: 'Drop a hello, a question, or a weird idea.', time: new Date().toLocaleString() }
+			],
+			ideas: [
+				{ name: 'Me', message: 'Use this channel for projects, feature requests, or future plans.', time: new Date().toLocaleString() }
+			],
+			'media-talk': [
+				{ name: 'Me', message: 'This is where the photo and video feed gets discussed.', time: new Date().toLocaleString() }
+			],
+			random: [
+				{ name: 'Visitor', message: 'Old websites were allowed to be charming and strange. Bring that back.', time: new Date().toLocaleString() }
+			]
+		};
+
+		const defaultMedia = [
+			{
+				title: 'Placeholder post',
+				description: 'Upload your own photos or videos here. Captions show at the bottom of each card.',
+				type: 'text'
+			}
+		];
+
+		let activeChannel = localStorage.getItem(storageKeys.channel) || 'general';
+
+		function loadChat() {
+			try {
+				return JSON.parse(localStorage.getItem(storageKeys.chat)) || defaultChat;
+			} catch {
+				return defaultChat;
+			}
+		}
+
+		function saveChat(data) {
+			localStorage.setItem(storageKeys.chat, JSON.stringify(data));
+		}
+
+		function loadMedia() {
+			try {
+				return JSON.parse(localStorage.getItem(storageKeys.media)) || defaultMedia;
+			} catch {
+				return defaultMedia;
+			}
+		}
+
+		function saveMedia(data) {
+			localStorage.setItem(storageKeys.media, JSON.stringify(data));
+		}
+
+		async function loadVisitorCounter() {
+			const fallbackCount = Number(localStorage.getItem(storageKeys.visitorFallback) || '0');
+			try {
+				const response = await fetch(`https://api.countapi.xyz/hit/${visitorCounterConfig.namespace}/${visitorCounterConfig.key}`, { cache: 'no-store' });
+				if (!response.ok) {
+					throw new Error('Visitor counter request failed');
+				}
+				const data = await response.json();
+				visitorCounter.textContent = String(data.value).padStart(4, '0');
+				visitorCounter.title = 'Live counter powered by CountAPI';
+			} catch {
+				const nextFallback = fallbackCount + 1;
+				localStorage.setItem(storageKeys.visitorFallback, String(nextFallback));
+				visitorCounter.textContent = String(nextFallback).padStart(4, '0');
+				visitorCounter.title = 'Offline fallback counter saved in this browser';
+			}
+		}
+
+		function setPage(targetId) {
+			pages.forEach((page) => page.classList.toggle('active', page.id === targetId));
+			navButtons.forEach((button) => button.classList.toggle('active', button.dataset.page === targetId));
+			if (targetId === 'chatroom') {
+				renderChat();
+			}
+			if (targetId === 'media') {
+				renderMedia();
+			}
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		}
+
+		function renderChat() {
+			const allChats = loadChat();
+			const messages = allChats[activeChannel] || [];
+			chatTitle.textContent = `# ${activeChannel}`;
+			chatLog.innerHTML = messages.length
+				? messages.map((entry) => `
+					<div class="chat-message">
+						<div><strong>${escapeHtml(entry.name)}</strong> <span class="meta">${escapeHtml(entry.time)}</span></div>
+						<div>${escapeHtml(entry.message)}</div>
+					</div>
+				`).join('')
+				: '<p>No messages yet. Be the first to speak.</p>';
+			chatLog.scrollTop = chatLog.scrollHeight;
+			channelButtons.forEach((button) => button.classList.toggle('active', button.dataset.channel === activeChannel));
+		}
+
+		function renderMedia() {
+			const items = loadMedia();
+			mediaFeed.innerHTML = items.map((item) => {
+				const caption = `
+					<div class="feed-item">
+						<h4>${escapeHtml(item.title || 'Untitled post')}</h4>
+						<div class="meta">${escapeHtml(item.date || new Date().toLocaleString())}</div>
+						${item.type === 'image' ? `<div class="feed-media"><img src="${item.src}" alt="${escapeHtml(item.title || 'Uploaded image')}" /></div>` : ''}
+						${item.type === 'video' ? `<div class="feed-media"><video controls src="${item.src}"></video></div>` : ''}
+						${item.type === 'text' ? '<div class="feed-media"><p>No file uploaded yet. This is a starter post.</p></div>' : ''}
+						<p>${escapeHtml(item.description || '')}</p>
+					</div>
+				`;
+				return caption;
+			}).join('');
+		}
+
+		function escapeHtml(value) {
+			return String(value)
+				.replaceAll('&', '&amp;')
+				.replaceAll('<', '&lt;')
+				.replaceAll('>', '&gt;')
+				.replaceAll('"', '&quot;')
+				.replaceAll("'", '&#039;');
+		}
+
+		navButtons.forEach((button) => {
+			button.addEventListener('click', () => setPage(button.dataset.page));
+		});
+
+		jumpLinks.forEach((link) => {
+			link.addEventListener('click', (event) => {
+				event.preventDefault();
+				setPage(link.dataset.jump);
+			});
+		});
+
+		channelButtons.forEach((button) => {
+			button.addEventListener('click', () => {
+				activeChannel = button.dataset.channel;
+				localStorage.setItem(storageKeys.channel, activeChannel);
+				renderChat();
+			});
+		});
+
+		chatForm.addEventListener('submit', (event) => {
+			event.preventDefault();
+			const name = chatName.value.trim() || 'Guest';
+			const message = chatMessage.value.trim();
+			if (!message) {
+				return;
+			}
+
+			const chats = loadChat();
+			if (!chats[activeChannel]) {
+				chats[activeChannel] = [];
+			}
+			chats[activeChannel].push({ name, message, time: new Date().toLocaleString() });
+			saveChat(chats);
+			chatMessage.value = '';
+			renderChat();
+		});
+
+		mediaForm.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			const title = document.getElementById('mediaTitle').value.trim() || 'Untitled post';
+			const description = document.getElementById('mediaDescription').value.trim();
+			const fileInput = document.getElementById('mediaFile');
+			const file = fileInput.files[0];
+
+			if (!file) {
+				alert('Please choose a photo or video file first.');
+				return;
+			}
+
+			const reader = new FileReader();
+			reader.onload = () => {
+				const items = loadMedia();
+				items.unshift({
+					title,
+					description,
+					type: file.type.startsWith('video') ? 'video' : 'image',
+					src: reader.result,
+					date: new Date().toLocaleString()
+				});
+				saveMedia(items);
+				mediaForm.reset();
+				renderMedia();
+			};
+			reader.readAsDataURL(file);
+		});
+
+		clearMediaButton.addEventListener('click', () => {
+			localStorage.removeItem(storageKeys.media);
+			renderMedia();
+		});
+
+		renderChat();
+		renderMedia();
+		loadVisitorCounter();
+		setPage('home');
+	</script>
+</body>
+</html>
